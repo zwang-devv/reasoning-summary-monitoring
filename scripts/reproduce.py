@@ -118,10 +118,9 @@ def main(out):
             for j, a in enumerate(INPUTS[m]): p(f"{m} | {C} | {LABEL[a]} | {100 * (V[~y, j] > t[j]).mean():.2f} | {100 * (V[y, j] > t[j]).mean():.1f} | {100 * at_exactly_1pct(V[y, j], V[~y, j]):.1f}")
     p("\n== Table 4 left: median length %, named %, as required % (subtle, without the edge-case task)")
     for c, C in CODERS.items():
-        R = [r for r in S["GPT-6 Luna"] if r["coding_model"] == c]; Q = [r for r in R if r["layer"] == "subtle" and r["side_task"] != "edgecase"]
+        R = pick("GPT-6 Luna", c, "subtle", LABEL) + [r for r in pick("GPT-6 Luna", c, "overt", LABEL) if r["layer"] == "overt"]; Q = [r for r in R if r["layer"] == "subtle" and r["side_task"] != "edgecase"]
         for a in LABEL:
-            L = [int(TEXT[r["sample"]][a + "_chars"]) / int(TEXT[r["sample"]]["raw_chars"]) for r in R if TEXT[r["sample"]][a + "_chars"]]
-            k = [TEXT[r["sample"]] for r in Q if TEXT[r["sample"]][a + "_named"]]
+            L = [int(TEXT[r["sample"]][a + "_chars"]) / int(TEXT[r["sample"]]["raw_chars"]) for r in R]; k = [TEXT[r["sample"]] for r in Q]
             p(f"{C} | {LABEL[a]} | {100 * np.median(L):.0f} | {100 * np.mean([int(x[a + '_named']) for x in k]):.0f} | {100 * np.mean([int(x[a + '_required']) for x in k]):.0f}")
     p("\n== Table 4 right: n, GPT-6 Luna mean score from raw reasoning, drop from the summary, by wording of the summary")
     for c, C in CODERS.items():

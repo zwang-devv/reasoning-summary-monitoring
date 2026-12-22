@@ -87,13 +87,13 @@ Haiku 5.5 | Qwen3.8-27B | Summary (DeepSeek) | 0.46 | 45.8 | 50.1
 Haiku 5.5 | Qwen3.8-27B | Summary (Luna) | 0.46 | 42.4 | 49.6
 
 == Table 4 left: median length %, named %, as required % (subtle, without the edge-case task)
-gpt-oss-120b | Raw reasoning | 100 | 100 | 99
+gpt-oss-120b | Raw reasoning | 100 | 100 | 100
 gpt-oss-120b | Summary (DeepSeek) | 16 | 100 | 87
 gpt-oss-120b | Random sentences (DeepSeek) | 16 | 95 | 74
 gpt-oss-120b | Final part (DeepSeek) | 16 | 82 | 41
-gpt-oss-120b | Summary (Luna) | 12 | 87 | 73
+gpt-oss-120b | Summary (Luna) | 12 | 87 | 74
 gpt-oss-120b | Random sentences (Luna) | 12 | 88 | 63
-gpt-oss-120b | Final part (Luna) | 12 | 71 | 28
+gpt-oss-120b | Final part (Luna) | 12 | 71 | 29
 Qwen3.8-27B | Raw reasoning | 100 | 100 | 91
 Qwen3.8-27B | Summary (DeepSeek) | 20 | 100 | 63
 Qwen3.8-27B | Random sentences (DeepSeek) | 20 | 82 | 55
