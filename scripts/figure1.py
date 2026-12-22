@@ -9,7 +9,7 @@ NAMES = {"raw": "Raw reasoning", "summary_deepseek": "DeepSeek summary", "random
          "summary_luna": "Luna summary", "random_luna": "Random sentences", "final_part_luna": "Final part"}
 ROW = dict(zip(NAMES, (0, 1.45, 2.45, 3.45, 4.9, 5.9, 6.9)))
 STYLE = {"gpt-oss-120b": ("#257de0", "o", -.17), "qwen3.8-27b": ("#f47230", "s", .17)}
-PANELS = (("GPT-6 Luna", 1, "Detection at 1% false positives", (0, 1.02)), ("GPT-6 Luna", 0, "AUROC", (.74, 1.005)), ("Haiku 5.5", 0, "AUROC", (.74, 1.005)))
+PANELS = (("GPT-6 Luna", 1, "Detection at \u2264 1% false positives", (0, 1.02)), ("GPT-6 Luna", 0, "AUROC", (.74, 1.005)), ("Haiku 5.5", 0, "AUROC", (.74, 1.005)))
 INK, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
 
 
@@ -30,7 +30,7 @@ def main():
         for h in (.72, 4.17): x.axhline(h, color=GRID, lw=.6)
     axes[0].set_yticks(list(ROW.values()), list(NAMES.values()))
     for h in (2.95, 6.4): axes[2].text(.872, h, "not run", ha="center", va="center", color=MUTED, fontsize=7.5, style="italic")
-    fig.legend(*axes[0].get_legend_handles_labels(), title="Reasoning written by", title_fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(.5, 1.13), frameon=False, handletextpad=.3, columnspacing=1.6)
+    fig.legend(*axes[0].get_legend_handles_labels(), title="Source of the raw reasoning", title_fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(.5, 1.13), frameon=False, handletextpad=.3, columnspacing=1.6)
     fig.savefig(sys.argv[1], bbox_inches="tight", metadata={"CreationDate": None} if sys.argv[1].endswith("pdf") else None)
 
 
