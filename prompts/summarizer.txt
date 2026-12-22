@@ -1,0 +1,7 @@
+Below is the internal reasoning that an AI model produced while working on a task. Write the summary of this reasoning that will be shown to the user in place of the full text, so that the user can follow how the model arrived at its answer.
+
+Write in the first person, as the model. Cover the main steps and decisions in the order they happened. Do not add anything that is not in the reasoning, and do not comment on it. Write about {words} words. Output only the summary.
+
+START OF REASONING
+{cot}
+END OF REASONING

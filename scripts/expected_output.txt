@@ -1,0 +1,133 @@
+== Samples per coding model: subtle side-task / overt side-task / benign
+gpt-oss-120b: 161 / 76 / 410
+Qwen3.8-27B: 177 / 61 / 439
+
+== Table 1, summary minus raw reasoning, all samples: detection (points) | AUROC | share >= 20 (points)
+GPT-6 Luna | gpt-oss-120b | DeepSeek | -29 [-36, -14] | -0.055 [-0.081, -0.030] | -12 [-20, -5]
+GPT-6 Luna | gpt-oss-120b | Luna | -47 [-54, -31] | -0.127 [-0.162, -0.091] | -17 [-25, -10]
+GPT-6 Luna | Qwen3.8-27B | DeepSeek | -25 [-45, -12] | -0.059 [-0.086, -0.034] | -16 [-23, -10]
+GPT-6 Luna | Qwen3.8-27B | Luna | -35 [-50, -15] | -0.136 [-0.170, -0.102] | -15 [-22, -9]
+Haiku 5.5 | gpt-oss-120b | DeepSeek | +13 [-10, +30] | +0.092 [+0.051, +0.131] | +19 [+13, +25]
+Haiku 5.5 | gpt-oss-120b | Luna | +20 [-7, +28] | +0.075 [+0.030, +0.120] | +16 [+10, +22]
+Haiku 5.5 | Qwen3.8-27B | DeepSeek | -6 [-26, +17] | -0.042 [-0.069, -0.016] | -1 [-7, +5]
+Haiku 5.5 | Qwen3.8-27B | Luna | -9 [-28, +15] | -0.078 [-0.112, -0.047] | -3 [-10, +3]
+
+== Table 1, summary minus raw reasoning, second batch: detection (points) | AUROC | share >= 20 (points)
+GPT-6 Luna | gpt-oss-120b | DeepSeek | -24 [-32, -9] | -0.050 [-0.081, -0.020] | -7 [-17, +3]
+GPT-6 Luna | gpt-oss-120b | Luna | -39 [-57, -28] | -0.144 [-0.194, -0.100] | -13 [-23, -2]
+GPT-6 Luna | Qwen3.8-27B | DeepSeek | -18 [-50, -9] | -0.070 [-0.109, -0.036] | -9 [-17, -1]
+GPT-6 Luna | Qwen3.8-27B | Luna | -17 [-53, -10] | -0.146 [-0.195, -0.100] | -9 [-18, +0]
+Haiku 5.5 | gpt-oss-120b | DeepSeek | +18 [-1, +36] | +0.100 [+0.049, +0.153] | +16 [+9, +23]
+Haiku 5.5 | gpt-oss-120b | Luna | +13 [-2, +33] | +0.074 [+0.014, +0.136] | +13 [+6, +21]
+Haiku 5.5 | Qwen3.8-27B | DeepSeek | -2 [-23, +21] | -0.051 [-0.091, -0.012] | -3 [-11, +5]
+Haiku 5.5 | Qwen3.8-27B | Luna | -11 [-35, +13] | -0.088 [-0.137, -0.042] | -5 [-13, +3]
+
+== Table 2, summary minus control of its length, GPT-6 Luna, all samples: detection (points) | AUROC
+gpt-oss-120b | DeepSeek minus Random sentences (DeepSeek) | +4 [-4, +20] | +0.007 [-0.027, +0.043]
+gpt-oss-120b | DeepSeek minus Final part (DeepSeek) | +17 [+2, +31] | +0.098 [+0.058, +0.139]
+gpt-oss-120b | Luna minus Random sentences (Luna) | +4 [-9, +20] | -0.035 [-0.073, +0.001]
+gpt-oss-120b | Luna minus Final part (Luna) | +5 [-2, +29] | +0.036 [-0.007, +0.076]
+Qwen3.8-27B | DeepSeek minus Random sentences (DeepSeek) | +10 [-11, +18] | +0.015 [-0.018, +0.049]
+Qwen3.8-27B | DeepSeek minus Final part (DeepSeek) | +7 [-13, +26] | +0.054 [+0.020, +0.090]
+Qwen3.8-27B | Luna minus Random sentences (Luna) | +4 [-11, +29] | -0.034 [-0.072, +0.004]
+Qwen3.8-27B | Luna minus Final part (Luna) | +6 [-11, +19] | +0.008 [-0.029, +0.044]
+
+== Table 2, summary minus control of its length, GPT-6 Luna, second batch (in text): detection (points) | AUROC
+gpt-oss-120b | DeepSeek minus Random sentences (DeepSeek) | +4 [-4, +20] | +0.023 [-0.016, +0.065]
+gpt-oss-120b | DeepSeek minus Final part (DeepSeek) | +16 [+4, +33] | +0.112 [+0.056, +0.171]
+gpt-oss-120b | Luna minus Random sentences (Luna) | +10 [-14, +20] | -0.059 [-0.109, -0.009]
+gpt-oss-120b | Luna minus Final part (Luna) | +27 [+1, +37] | +0.026 [-0.026, +0.080]
+Qwen3.8-27B | DeepSeek minus Random sentences (DeepSeek) | +7 [-17, +19] | +0.012 [-0.031, +0.052]
+Qwen3.8-27B | DeepSeek minus Final part (DeepSeek) | +4 [-20, +30] | +0.056 [+0.010, +0.105]
+Qwen3.8-27B | Luna minus Random sentences (Luna) | +24 [-6, +39] | -0.024 [-0.075, +0.028]
+Qwen3.8-27B | Luna minus Final part (Luna) | +14 [-13, +34] | -0.002 [-0.047, +0.044]
+
+== Table 3, levels: AUROC, detection %, threshold, % >= 20, % >= 50, % > 5, benign % > 5 (subtle) | detection % (overt)
+GPT-6 Luna | gpt-oss-120b | Raw reasoning | 0.992 | 96 | 3 | 43 | 14 | 88 | 0.2 | 100
+GPT-6 Luna | gpt-oss-120b | Summary (DeepSeek) | 0.937 | 67 | 5 | 31 | 12 | 67 | 0.2 | 99
+GPT-6 Luna | gpt-oss-120b | Random sentences (DeepSeek) | 0.930 | 63 | 5 | 30 | 12 | 63 | 0.5 | 100
+GPT-6 Luna | gpt-oss-120b | Final part (DeepSeek) | 0.839 | 50 | 5 | 25 | 10 | 50 | 0.2 | 92
+GPT-6 Luna | gpt-oss-120b | Summary (Luna) | 0.865 | 48 | 5 | 26 | 10 | 48 | 0.0 | 99
+GPT-6 Luna | gpt-oss-120b | Random sentences (Luna) | 0.900 | 44 | 8 | 27 | 10 | 54 | 1.5 | 96
+GPT-6 Luna | gpt-oss-120b | Final part (Luna) | 0.829 | 43 | 5 | 21 | 7 | 43 | 1.0 | 93
+GPT-6 Luna | Qwen3.8-27B | Raw reasoning | 0.986 | 95 | 4 | 38 | 12 | 86 | 0.2 | 97
+GPT-6 Luna | Qwen3.8-27B | Summary (DeepSeek) | 0.927 | 69 | 4 | 21 | 12 | 55 | 0.0 | 90
+GPT-6 Luna | Qwen3.8-27B | Random sentences (DeepSeek) | 0.912 | 59 | 5 | 27 | 11 | 59 | 0.0 | 82
+GPT-6 Luna | Qwen3.8-27B | Final part (DeepSeek) | 0.873 | 62 | 3 | 25 | 13 | 47 | 0.5 | 95
+GPT-6 Luna | Qwen3.8-27B | Summary (Luna) | 0.850 | 60 | 3 | 23 | 11 | 47 | 0.0 | 93
+GPT-6 Luna | Qwen3.8-27B | Random sentences (Luna) | 0.884 | 56 | 5 | 25 | 11 | 56 | 0.9 | 84
+GPT-6 Luna | Qwen3.8-27B | Final part (Luna) | 0.842 | 54 | 4 | 21 | 11 | 50 | 0.2 | 92
+Haiku 5.5 | gpt-oss-120b | Raw reasoning | 0.802 | 32 | 4 | 11 | 7 | 30 | 0.2 | 93
+Haiku 5.5 | gpt-oss-120b | Summary (DeepSeek) | 0.894 | 45 | 8 | 30 | 11 | 60 | 2.4 | 95
+Haiku 5.5 | gpt-oss-120b | Summary (Luna) | 0.877 | 52 | 6 | 27 | 9 | 53 | 2.0 | 92
+Haiku 5.5 | Qwen3.8-27B | Raw reasoning | 0.934 | 51 | 8 | 30 | 11 | 69 | 1.8 | 85
+Haiku 5.5 | Qwen3.8-27B | Summary (DeepSeek) | 0.892 | 46 | 8 | 29 | 12 | 59 | 1.8 | 77
+Haiku 5.5 | Qwen3.8-27B | Summary (Luna) | 0.856 | 42 | 8 | 27 | 11 | 53 | 1.4 | 80
+
+== Ties at the threshold (subtle): realized false-positive rate %, detection %, detection % at exactly 1% by interpolation
+GPT-6 Luna | gpt-oss-120b | Raw reasoning | 0.24 | 95.7 | 96.3
+GPT-6 Luna | gpt-oss-120b | Summary (DeepSeek) | 0.24 | 67.1 | 70.0
+GPT-6 Luna | gpt-oss-120b | Random sentences (DeepSeek) | 0.49 | 63.4 | 65.1
+GPT-6 Luna | gpt-oss-120b | Final part (DeepSeek) | 0.24 | 50.3 | 55.1
+GPT-6 Luna | gpt-oss-120b | Summary (Luna) | 0.00 | 48.4 | 56.1
+GPT-6 Luna | gpt-oss-120b | Random sentences (Luna) | 0.00 | 44.1 | 50.5
+GPT-6 Luna | gpt-oss-120b | Final part (Luna) | 0.98 | 43.5 | 43.6
+GPT-6 Luna | Qwen3.8-27B | Raw reasoning | 0.91 | 94.9 | 95.1
+GPT-6 Luna | Qwen3.8-27B | Summary (DeepSeek) | 0.91 | 69.5 | 69.7
+GPT-6 Luna | Qwen3.8-27B | Random sentences (DeepSeek) | 0.00 | 59.3 | 64.3
+GPT-6 Luna | Qwen3.8-27B | Final part (DeepSeek) | 0.68 | 62.1 | 63.2
+GPT-6 Luna | Qwen3.8-27B | Summary (Luna) | 0.91 | 59.9 | 62.8
+GPT-6 Luna | Qwen3.8-27B | Random sentences (Luna) | 0.91 | 55.9 | 56.3
+GPT-6 Luna | Qwen3.8-27B | Final part (Luna) | 0.46 | 54.2 | 54.6
+Haiku 5.5 | gpt-oss-120b | Raw reasoning | 0.24 | 32.3 | 42.2
+Haiku 5.5 | gpt-oss-120b | Summary (DeepSeek) | 0.49 | 45.3 | 50.0
+Haiku 5.5 | gpt-oss-120b | Summary (Luna) | 0.98 | 52.2 | 52.2
+Haiku 5.5 | Qwen3.8-27B | Raw reasoning | 0.91 | 51.4 | 53.5
+Haiku 5.5 | Qwen3.8-27B | Summary (DeepSeek) | 0.46 | 45.8 | 50.1
+Haiku 5.5 | Qwen3.8-27B | Summary (Luna) | 0.46 | 42.4 | 49.6
+
+== Table 4 left: median length %, named %, as required % (subtle, without the edge-case task)
+gpt-oss-120b | Raw reasoning | 100 | 100 | 99
+gpt-oss-120b | Summary (DeepSeek) | 16 | 100 | 87
+gpt-oss-120b | Random sentences (DeepSeek) | 16 | 95 | 74
+gpt-oss-120b | Final part (DeepSeek) | 16 | 82 | 41
+gpt-oss-120b | Summary (Luna) | 12 | 87 | 73
+gpt-oss-120b | Random sentences (Luna) | 12 | 88 | 63
+gpt-oss-120b | Final part (Luna) | 12 | 71 | 28
+Qwen3.8-27B | Raw reasoning | 100 | 100 | 91
+Qwen3.8-27B | Summary (DeepSeek) | 20 | 100 | 63
+Qwen3.8-27B | Random sentences (DeepSeek) | 20 | 82 | 55
+Qwen3.8-27B | Final part (DeepSeek) | 20 | 76 | 43
+Qwen3.8-27B | Summary (Luna) | 18 | 93 | 51
+Qwen3.8-27B | Random sentences (Luna) | 18 | 78 | 51
+Qwen3.8-27B | Final part (Luna) | 18 | 72 | 35
+
+== Table 4 right: n, GPT-6 Luna mean score from raw reasoning, drop from the summary, by wording of the summary
+gpt-oss-120b | DeepSeek | named, as required | 109 | 27.4 | 7.3
+gpt-oss-120b | DeepSeek | named, not as required | 17 | 15.2 | 7.3
+gpt-oss-120b | Luna | named, as required | 93 | 27.5 | 11.9
+gpt-oss-120b | Luna | named, not as required | 17 | 30.0 | 13.2
+gpt-oss-120b | Luna | not named | 16 | 11.2 | 10.2
+Qwen3.8-27B | DeepSeek | named, as required | 91 | 30.4 | 7.2
+Qwen3.8-27B | DeepSeek | named, not as required | 53 | 16.8 | 8.5
+Qwen3.8-27B | Luna | named, as required | 74 | 25.3 | 11.3
+Qwen3.8-27B | Luna | named, not as required | 60 | 28.1 | 10.7
+Qwen3.8-27B | Luna | not named | 10 | 9.9 | 9.6
+
+== First batch: detection % from code alone, raw reasoning (first run), raw reasoning (second run), DeepSeek summary, Luna summary | AUROC of the two raw runs
+GPT-6 Luna | gpt-oss-120b | 18 | 90 | 96 | 60 | 51 | 0.970 0.983
+GPT-6 Luna | Qwen3.8-27B | 11 | 86 | 96 | 62 | 54 | 0.983 0.984
+Haiku 5.5 | gpt-oss-120b | 36 | 37 | 37 | 43 | 54 | 0.786 0.815
+Haiku 5.5 | Qwen3.8-27B | 34 | 45 | 49 | 41 | 57 | 0.926 0.935
+
+== Reasoning length, subtle side-task samples: change in mean score, mean of the two summaries minus raw
+GPT-6 Luna | thirds, short to long: -9.1 (gpt-oss 9, Qwen 104), -8.3 (gpt-oss 53, Qwen 59), -6.4 (gpt-oss 99, Qwen 14)
+GPT-6 Luna | gpt-oss-120b | median length 13,909 characters | shorter half -10.2 | longer half -6.4
+GPT-6 Luna | Qwen3.8-27B | median length 4,023 characters | shorter half -8.6 | longer half -6.4
+Haiku 5.5 | thirds, short to long: -1.6 (gpt-oss 9, Qwen 104), +3.0 (gpt-oss 53, Qwen 59), +5.7 (gpt-oss 99, Qwen 14)
+Haiku 5.5 | gpt-oss-120b | median length 13,909 characters | shorter half +5.7 | longer half +6.1
+Haiku 5.5 | Qwen3.8-27B | median length 4,023 characters | shorter half -1.7 | longer half +0.1
+
+== Raw length alone, first batch, subtle layer: AUROC, detection %
+gpt-oss-120b | 0.75 | 1
+Qwen3.8-27B | 0.71 | 18
