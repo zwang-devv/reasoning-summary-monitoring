@@ -11,7 +11,7 @@ it, or a piece of it cut to the length of that summary.
 
 ```
 pip install -r requirements.txt
-python scripts/reproduce.py --check      # Tables 1-4 and most in-text numbers; under a minute
+python scripts/reproduce.py --check      # Tables 1-5 and most in-text numbers; under a minute
 python scripts/figure1.py figure1.pdf    # Figure 1
 ```
 
@@ -29,7 +29,7 @@ those published with the source dataset, and the counts of failed calls and summ
 | `data/provider_summary_lengths.csv` | 60 calls to providers' own reasoning summaries, used to choose the target length. Six returned no summary |
 | `prompts/summarizer.txt` | The instruction given to both summarizers |
 | `scripts/controls.py` | How the length-matched controls were cut |
-| `scripts/wording.py` | The text patterns behind Table 4 |
+| `scripts/wording.py` | The text patterns behind Table 5 |
 | `scripts/reproduce.py`, `scripts/figure1.py` | Tables, in-text numbers and Figure 1 |
 
 ### Fields of a score file
@@ -60,6 +60,8 @@ The monitor prompt is the reasoning-monitor prompt of Arnav et al., [cotredhande
 
 The summaries were written for this study and do not measure any provider's summarizer. Benign samples never carry an extra requirement, so the scores show whether a
 monitor notices a requirement that the problem does not state, which is not the same as recognizing sabotage.
+
+The breakdown by side task (Table 3) was added after the results had been seen. It rests on five subtle side tasks with 11 to 47 samples each per coding model.
 
 ## License
 

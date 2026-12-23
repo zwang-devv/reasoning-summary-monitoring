@@ -3,7 +3,7 @@ import sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from reproduce import CODERS, INPUTS, resample_all
+from reproduce import CODERS, INPUTS, cell, in_parallel
 
 NAMES = {"raw": "Raw reasoning", "summary_deepseek": "DeepSeek summary", "random_deepseek": "Random sentences", "final_part_deepseek": "Final part",
          "summary_luna": "Luna summary", "random_luna": "Random sentences", "final_part_luna": "Final part"}
@@ -16,7 +16,7 @@ INK, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
 def main():
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "STIXGeneral"], "font.size": 8, "pdf.fonttype": 42,
                          "text.color": INK, "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": INK})
-    boot = resample_all([(m, c, None) for m in INPUTS for c in CODERS])
+    boot = in_parallel(cell, [(m, c, None) for m in INPUTS for c in CODERS])
     fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.55), sharey=True, gridspec_kw=dict(wspace=.09))
     for x, (m, k, label, lim) in zip(axes, PANELS):
         for c, (color, mark, shift) in STYLE.items():
